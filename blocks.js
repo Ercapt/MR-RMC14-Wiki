@@ -41,11 +41,11 @@ const BLOCKS = {
     fields:{ src:['line','Шлях (images/…)'], caption:['line','Підпис'], width:['line','Ширина, напр. 300px'], align:['select','Вирівнювання',ALIGN] },
     render: b => `<figure class="${esc(b.align)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}" style="width:${esc(b.width)}"><figcaption>${esc(b.caption)}</figcaption></figure>` },
   category: { label:'Згортувана категорія',
-    fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], blocks:['blocks','Вміст'] },
+    fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], transparent:['bool','Прозоре тло'], size:['select','Розмір назви',['small','normal','large','huge']], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], blocks:['blocks','Вміст'] },
     render: (b, d) => {
       const ids = b.from ? Object.keys(pages).filter(id => pages[id].category === b.from) : b.links || [];
       const list = ids.length ? '<ul>' + ids.map(id => `<li>${wiki(`[[${id}]]`)}</li>`).join('') + '</ul>' : '';
-      return `<details ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
+      return `<details class="${b.transparent ? 'transparent ' : ''}title-${esc(b.size || 'normal')}" ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
     } }
 };
 const render = (list, d) => (list || []).map(b => BLOCKS[b.type]
