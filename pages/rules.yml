@@ -134,6 +134,7 @@ blocks:
         title: 7. Не використовуйте зовнішні програми, макроси, чити чи баги.
     title: Правила нульової толерантності (1)
     open: true
+    transparent: true
   - type: category
     blocks:
       - type: category
@@ -319,3 +320,4 @@ blocks:
         title: 7. Не використовуйте інформацію, яку ваш персонаж не міг отримати.
     title: Основні Правила (2)
     open: true
+    transparent: true
