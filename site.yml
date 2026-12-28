@@ -1,0 +1,11 @@
+title: RMC 14 UA
+repo: USER/REPO
+branch: main
+logo: images/logo.png
+home: home
+pages: [home, guide, rules]
+sidebar:
+  Навігація:
+    - "[[home|Головна сторінка]]"
+    - "[[guide|Посібник новачка]]"
+    - "[[rules|Правила сервера]]"

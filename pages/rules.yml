@@ -1,0 +1,6 @@
+preset: article
+title: Правила сервера
+category: Посібники
+blocks:
+  - type: text
+    text: Правила нашого сервера.

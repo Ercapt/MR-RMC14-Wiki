@@ -1,0 +1,16 @@
+base:
+  defaults:
+    header: { align: left }
+    text: { size: normal, align: left }
+    image: { align: center, width: 100% }
+    category: { open: false }
+article:
+  parent: base
+  tabs: true
+main:
+  parent: base
+  tabs: true
+  defaults:
+    header: { align: center }
+    text: { align: center }
+    category: { open: true }
