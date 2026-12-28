@@ -1,0 +1,6 @@
+preset: article
+title: Ігровий світ
+category: Всесвіт
+blocks:
+  - type: header
+    text: Загальна інформація
