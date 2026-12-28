@@ -3,7 +3,7 @@ repo: Ercapt/MR-RMC14-Wiki
 branch: main
 logo: images/logo.png
 home: home
-pages: [home, guide, rules, world]
+pages: [guide, home, rules, world]
 sidebar:
   Навігація:
     - "[[home|Головна сторінка]]"
