@@ -6,6 +6,6 @@ home: home
 pages: [guide, home, rules, world]
 sidebar:
   Навігація:
-    - "[[home|Головна сторінка]]"
-    - "[[guide|Посібник новачка]]"
-    - "[[rules|Правила сервера]]"
+    - "home [[home|Головна сторінка]]"
+    - "book [[guide|Посібник новачка]]"
+    - "rules [[rules|Правила сервера]]"

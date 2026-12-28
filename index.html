@@ -14,6 +14,21 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script src="blocks.js"></script>
 <script>
+const ICONS = {
+  home:'M12 3 2 12h3v8h5v-5h4v5h5v-8h3z',
+  book:'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z',
+  rules:'M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z',
+  user:'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-9 10c0-5 4-8 9-8s9 3 9 8z',
+  pin:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z',
+  dot:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z'
+};
+function navItem(entry) {
+  const [, icon, link] = String(entry).match(/^(?:(\w+)\s+)?(.*)$/);
+  const current = new URLSearchParams(location.search).get('p') || site.home;
+  const active = link.match(/\[\[([\w-]+)/)?.[1] === current;
+  return `<div class="item${active ? ' active' : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon] || ICONS.dot}"/></svg>${wiki(link)}</div>`;
+}
+
 function show() {
   const id = new URLSearchParams(location.search).get('p') || site.home;
   const page = pages[id];
@@ -53,9 +68,9 @@ $('#search').oninput = e => {
 (async () => {
   try {
     await loadAll();
-    $('#brand').textContent = site.title;
-    $('nav').innerHTML = `<img id="logo" src="${esc(site.logo)}" alt="" onerror="this.remove()">` +
-      Object.entries(site.sidebar).map(([t, l]) => `<section><h2 class="side">${esc(t)}</h2>${l.map(wiki).join('')}</section>`).join('');
+    $('#brand').innerHTML = `<img src="${esc(site.logo)}" alt="" onerror="this.remove()"><span>${esc(site.title)}</span>`;
+    $('nav').innerHTML = Object.entries(site.sidebar).map(([t, l]) => `<section><h2 class="side">${esc(t)}</h2>${l.map(navItem).join('')}</section>`).join('') +
+      `<img id="logo" src="${esc(site.logo)}" alt="" onerror="this.remove()">`;
     show();
   } catch (e) { $('#content').textContent = e.message; }
 })();
