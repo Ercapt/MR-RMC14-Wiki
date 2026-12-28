@@ -70,8 +70,10 @@ function list(items) {
 function github() {
   const isNew = !site.pages.includes(id);
   const base = `https://github.com/${site.repo}`;
-  navigator.clipboard.writeText(encode()).catch(() => alert('Не вдалося скопіювати. Скористайтеся кнопкою завантаження.'));
-  window.open(isNew ? `${base}/new/${site.branch}/pages?filename=${id}.yml` : `${base}/edit/${site.branch}/pages/${id}.yml`, '_blank');
+  const full = `${base}/new/${site.branch}/pages?filename=${id}.yml&value=${encodeURIComponent(encode())}`;
+  const prefilled = isNew && full.length < 7000;
+  if (!prefilled) navigator.clipboard.writeText(encode()).catch(() => alert('Не вдалося скопіювати. Скористайтеся кнопкою завантаження.'));
+  window.open(prefilled ? full : isNew ? `${base}/new/${site.branch}/pages?filename=${id}.yml` : `${base}/edit/${site.branch}/pages/${id}.yml`, '_blank');
   if (isNew) alert(`Нова сторінка: після мерджу додайте «${id}» у pages в site.yml.`);
 }
 function download() {

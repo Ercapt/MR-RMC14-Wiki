@@ -1,0 +1,24 @@
+name: Оновлення списку сторінок
+on:
+  push:
+    branches: [main]
+    paths: ['pages/**']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          list=$(ls pages/*.yml | xargs -n1 basename -s .yml | paste -sd, | sed 's/,/, /g')
+          sed -i "s/^pages:.*/pages: [$list]/" site.yml
+          git diff --quiet && exit 0
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -am "Оновлено список сторінок"
+          git push
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}

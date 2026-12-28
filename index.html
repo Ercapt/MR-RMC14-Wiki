@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a id="brand" href="?"></a><input id="search" type="search" placeholder="Пошук по вікі" aria-label="Пошук"></header>
+<header><a id="brand" href="?"></a><input id="search" type="search" placeholder="Пошук по вікі" aria-label="Пошук"><button id="create" type="button">Створити сторінку</button></header>
 <div class="layout"><nav></nav><main><h1></h1><div class="tabs"></div><div id="content">Завантаження…</div></main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
@@ -33,6 +33,13 @@ function show() {
   }).join('');
   $('#content').innerHTML = render(page.blocks, p.defaults);
 }
+
+$('#create').onclick = () => {
+  const n = prompt('Назва файлу латиницею, напр. weapons')?.trim();
+  if (!n) return;
+  if (!/^[\w-]+$/.test(n)) return alert('Лише латиниця, цифри, - та _');
+  location.href = 'editor.html?p=' + n;
+};
 
 $('#search').oninput = e => {
   const q = e.target.value.trim().toLowerCase();
