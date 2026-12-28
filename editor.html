@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Редактор вікі</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px}
+.ed>div{background:var(--panel);padding:16px;min-width:0}
+input,textarea,select,button{font:inherit;background:var(--bg);color:var(--text);border:1px solid #444;border-radius:4px;padding:6px}
+button{cursor:pointer;margin:0 4px 4px 0}
+label{display:block;font-size:14px;margin:6px 0}label>input,label>textarea,label>select{display:block;width:100%}
+textarea{min-height:110px}
+fieldset{border:1px solid #3a4a66;margin:0 0 12px;min-width:0}
+@media(max-width:800px){.ed{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ed"><div><a href="index.html">До вікі</a><div id="form">Завантаження…</div></div><div><h1></h1><div id="content"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="blocks.js"></script>
+<script>
+let page, id, dirty = false;
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const button = (text, onclick) => el('button', {type:'button', textContent:text, onclick});
+const encode = () => jsyaml.dump(page, {lineWidth:-1, noRefs:true});
+function preview() {
+  $('h1').textContent = page.title || '';
+  $('#content').innerHTML = render(page.blocks, preset(page.preset).defaults);
+}
+function set(obj, key, value) {
+  if (value === '' || (Array.isArray(value) && !value.length)) delete obj[key]; else obj[key] = value;
+  dirty = true; preview();
+}
+function field(obj, key, [kind, label, options]) {
+  if (kind === 'blocks') return el('div', {}, label, list(obj[key] ||= []));
+  const input = el(kind === 'area' ? 'textarea' : kind === 'select' || kind === 'bool' ? 'select' : 'input');
+  if (input.tagName === 'SELECT') {
+    input.append(el('option', {value:'', textContent:'з пресета'}));
+    for (const o of kind === 'bool' ? [true, false] : options)
+      input.append(el('option', {value:String(o), textContent: kind === 'bool' ? (o ? 'так' : 'ні') : o}));
+  }
+  input.value = [].concat(obj[key] ?? '').join(kind === 'list' ? ', ' : '\n\n');
+  input.oninput = () => {
+    let v = input.value;
+    if (kind === 'list') v = v.split(',').map(s => s.trim()).filter(Boolean);
+    else if (kind === 'bool' && v) v = v === 'true';
+    else if (key === 'level' && v) v = +v;
+    set(obj, key, v);
+  };
+  return el('label', {}, label, input);
+}
+function list(items) {
+  const box = el('div');
+  const change = fn => () => { fn(); dirty = true; draw(); };
+  items.forEach((b, i) => {
+    const type = BLOCKS[b.type];
+    const move = to => change(() => { if (to >= 0 && to < items.length) items.splice(to, 0, ...items.splice(i, 1)); });
+    box.append(el('fieldset', {}, el('legend', {textContent: type?.label || b.type}),
+      button('Вгору', move(i - 1)), button('Вниз', move(i + 1)),
+      button('Видалити', change(() => items.splice(i, 1))),
+      ...Object.entries(type?.fields || {}).map(([k, f]) => field(b, k, f))));
+  });
+  for (const [type, def] of Object.entries(BLOCKS))
+    box.append(button('+ ' + def.label, change(() => items.push({type}))));
+  return box;
+}
+function github() {
+  const isNew = !site.pages.includes(id);
+  const base = `https://github.com/${site.repo}`;
+  navigator.clipboard.writeText(encode()).catch(() => alert('Не вдалося скопіювати. Скористайтеся кнопкою завантаження.'));
+  window.open(isNew ? `${base}/new/${site.branch}/pages?filename=${id}.yml` : `${base}/edit/${site.branch}/pages/${id}.yml`, '_blank');
+  if (isNew) alert(`Нова сторінка: після мерджу додайте «${id}» у pages в site.yml.`);
+}
+function download() {
+  el('a', {href:URL.createObjectURL(new Blob([encode()])), download:id + '.yml'}).click();
+}
+function draw() {
+  const y = scrollY;
+  const meta = [['title','line','Назва сторінки'], ['category','line','Категорія'], ['preset','select','Пресет', Object.keys(presets)]];
+  $('#form').replaceChildren(
+    el('p', {textContent:'Файл: pages/' + id + '.yml'}),
+    ...meta.map(([k, ...f]) => field(page, k, f)),
+    list(page.blocks ||= []),
+    el('p', {}, button('Скопіювати та відкрити GitHub', github), button('Завантажити файл', download)));
+  preview(); scrollTo(0, y);
+}
+$('#content').onclick = e => { if (e.target.closest('a')) e.preventDefault(); };
+onbeforeunload = e => { if (dirty) e.preventDefault(); };
+(async () => {
+  try {
+    await loadAll();
+    id = new URLSearchParams(location.search).get('p') || prompt('Назва файлу латиницею, напр. weapons');
+    if (!/^[\w-]+$/.test(id || '')) throw new Error('Назва файлу: лише латиниця, цифри, - та _. Оновіть сторінку.');
+    page = site.pages.includes(id) ? await load(`pages/${id}.yml`) : {preset:'article', title:'Нова сторінка', blocks:[]};
+    draw();
+  } catch (e) { $('#form').textContent = e.message; }
+})();
+</script>
+</body>
+</html>

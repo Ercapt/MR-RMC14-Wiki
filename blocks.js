@@ -1,0 +1,53 @@
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let site, presets, pages = {};
+const load = async path => {
+  const r = await fetch(path, {cache:'no-cache'});
+  if (!r.ok) throw new Error('Не знайдено файл ' + path);
+  try { return jsyaml.load(await r.text()); }
+  catch (e) { throw new Error(path + ': ' + e.message); }
+};
+async function loadAll() {
+  [site, presets] = await Promise.all([load('site.yml'), load('presets.yml')]);
+  await Promise.all(site.pages.map(async id => {
+    try { pages[id] = await load(`pages/${id}.yml`); }
+    catch (e) { pages[id] = {title:id, blocks:[{type:'text', text:esc(e.message)}]}; }
+  }));
+}
+const wiki = s => String(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) =>
+  `<a href="?p=${id}" class="${pages[id] ? '' : 'missing'}">${esc(label || pages[id]?.title || id)}</a>`);
+const md = s => DOMPurify.sanitize(marked.parse(wiki(String(s ?? '').replaceAll('{pages}', site.pages.length))));
+
+function preset(name) {
+  const p = presets[name] || presets.base;
+  const up = p.parent ? preset(p.parent) : {defaults:{}};
+  const defaults = {...up.defaults};
+  for (const k in p.defaults) defaults[k] = {...defaults[k], ...p.defaults[k]};
+  return {...up, ...p, defaults};
+}
+
+const ALIGN = ['left','center','right'];
+const BLOCKS = {
+  hero: { label:'Вітальна картка',
+    fields:{ image:['line','Шлях до лого'], title:['line','Заголовок'], text:['area','Опис'], note:['area','Плашка знизу'] },
+    render: b => `<div class="hero">${b.image ? `<img src="${esc(b.image)}" alt="">` : ''}<h2>${esc(b.title)}</h2>${md(b.text)}${b.note ? `<div class="note">${md(b.note)}</div>` : ''}</div>` },
+  header: { label:'Заголовок',
+    fields:{ text:['line','Текст'], level:['select','Рівень',[2,3,4]], align:['select','Вирівнювання',ALIGN] },
+    render: b => `<h${+b.level||2} class="${esc(b.align)}">${esc(b.text)}</h${+b.level||2}>` },
+  text: { label:'Текст',
+    fields:{ text:['area','Текст'], size:['select','Розмір',['small','normal','large','huge']], align:['select','Вирівнювання',ALIGN] },
+    render: b => `<div class="${esc(b.size)} ${esc(b.align)}">${[].concat(b.text ?? '').map(md).join('')}</div>` },
+  image: { label:'Картинка',
+    fields:{ src:['line','Шлях (images/…)'], caption:['line','Підпис'], width:['line','Ширина, напр. 300px'], align:['select','Вирівнювання',ALIGN] },
+    render: b => `<figure class="${esc(b.align)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}" style="width:${esc(b.width)}"><figcaption>${esc(b.caption)}</figcaption></figure>` },
+  category: { label:'Згортувана категорія',
+    fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], blocks:['blocks','Вміст'] },
+    render: (b, d) => {
+      const ids = b.from ? Object.keys(pages).filter(id => pages[id].category === b.from) : b.links || [];
+      const list = ids.length ? '<ul>' + ids.map(id => `<li>${wiki(`[[${id}]]`)}</li>`).join('') + '</ul>' : '';
+      return `<details ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
+    } }
+};
+const render = (list, d) => (list || []).map(b => BLOCKS[b.type]
+  ? BLOCKS[b.type].render({...d[b.type], ...b}, d)
+  : `<p>Невідомий тип блоку: ${esc(b.type)}</p>`).join('');
