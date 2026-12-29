@@ -3,7 +3,7 @@ repo: Ercapt/MR-RMC14-Wiki
 branch: main
 logo: images/logo.png
 home: home
-pages: [guide, home, rules, world]
+pages: [guide, home, rules, world, chance, fiorina, hybrisa, solaris, kutjevo, lazarus, shiva, sorokyne, trijent, varadero]
 sidebar:
   Навігація:
     - "home [[home|Головна сторінка]]"
