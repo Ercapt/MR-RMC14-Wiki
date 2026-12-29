@@ -42,3 +42,7 @@ h2.side::before{content:"";display:inline-block;width:3px;height:1em;margin-righ
 #logo{max-width:100%;width:100%;padding:16px;margin:0}
 h1{border-color:var(--accent)}
 @media(max-width:760px){#brand{font-size:28px}#brand img{height:60px}#search{flex:1 1 100%;margin:0}}
+header{position:relative;display:grid;grid-template-columns:1fr 250px;align-content:center;gap:10px 24px;min-height:220px;background:#000 url(images/header.png) center/contain no-repeat}
+#brand{grid-row:span 2;align-self:center;justify-self:start}
+#search{margin:0;width:100%;align-self:end}
+@media(max-width:1000px){header{grid-template-columns:1fr;padding-top:200px;background-position:top}#brand{grid-row:auto}}
