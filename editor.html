@@ -38,13 +38,15 @@ function resize(e) {
   e.preventDefault();
   const block = blockOf(img), figure = img.parentElement, box = img.getBoundingClientRect();
   const side = e.clientX < box.left + box.width / 2 ? -1 : 1;
-  const factor = getComputedStyle(figure).textAlign === 'center' ? 2 : 1;
+  const wrap = figure.classList.contains('wrap'), target = wrap ? figure : img;
+  const full = (wrap ? figure.parentElement : figure).clientWidth;
+  const factor = !wrap && getComputedStyle(figure).textAlign === 'center' ? 2 : 1;
   let width;
   img.setPointerCapture(e.pointerId);
   img.onpointermove = m => {
     const px = box.width + side * factor * (m.clientX - e.clientX);
-    width = Math.min(100, Math.max(5, Math.round(px / figure.clientWidth * 100))) + '%';
-    img.style.width = width;
+    width = Math.min(100, Math.max(5, Math.round(px / full * 100))) + '%';
+    target.style.width = width;
     figure.querySelector('figcaption').textContent = 'Ширина: ' + width;
   };
   img.onlostpointercapture = () => {

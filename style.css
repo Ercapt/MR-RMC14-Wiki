@@ -60,3 +60,7 @@ tbody tr:hover{background:#f2b63218}
 table.wide{display:table;width:100%;overflow-wrap:break-word}
 .side-button{display:block;margin-top:10px;padding:10px 14px;text-align:center;font-weight:600;color:var(--accent);background:#0e1115;border:1px solid var(--accent)}
 .side-button:hover{background:var(--accent);color:#0e1115;text-decoration:none}
+figure.wrap{float:left;margin:4px 20px 12px 0;min-width:72px;max-width:60%}
+figure.wrap.right{float:right;margin:4px 0 12px 20px}
+figure.wrap img{display:block;width:100%}
+details{display:flow-root}

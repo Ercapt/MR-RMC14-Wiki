@@ -49,8 +49,10 @@ const BLOCKS = {
     fields:{ text:['area','Текст'], size:['select','Розмір',['small','normal','large','huge']], align:['select','Вирівнювання',ALIGN] },
     render: b => `<div class="${esc(b.size)} ${esc(b.align)}">${[].concat(b.text ?? '').map(md).join('')}</div>` },
   image: { label:'Картинка',
-    fields:{ src:['line','Шлях (images/…)'], caption:['line','Підпис'], width:['line','Ширина, напр. 300px'], align:['select','Вирівнювання',ALIGN] },
-    render: b => `<figure class="${esc(b.align)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}" style="width:${esc(b.width)}"><figcaption>${esc(b.caption)}</figcaption></figure>` },
+    fields:{ src:['line','Шлях (images/…)'], caption:['line','Підпис'], width:['line','Ширина, напр. 300px'], align:['select','Вирівнювання',ALIGN], wrap:['bool','Обтікання текстом (ліворуч або праворуч)'] },
+    render: b => b.wrap
+      ? `<figure class="wrap ${esc(b.align)}" style="width:${esc(b.width)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}"><figcaption>${esc(b.caption)}</figcaption></figure>`
+      : `<figure class="${esc(b.align)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}" style="width:${esc(b.width)}"><figcaption>${esc(b.caption)}</figcaption></figure>` },
   category: { label:'Згортувана категорія',
     fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], transparent:['bool','Прозоре тло'], size:['select','Розмір назви',['small','normal','large','huge']], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], blocks:['blocks','Вміст'] },
     render: (b, d) => {
