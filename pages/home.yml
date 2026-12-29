@@ -2,20 +2,34 @@ preset: main
 title: Головна сторінка
 blocks:
   - type: header
-    text: Вітаємо на Вікі RMC 14
+    text: Вітаємо на вікі сторінці RMC14 Мрії
   - type: text
-    text: Оберіть сторінку з категорій.
+    text: Тут зібрано довідкові матеріали про світ та історію гри, механіку збірки й інші речі, які складно показати безпосередньо в грі, наприклад інтерактивну мапу.
+  - type: section
+    text: Категорії
   - type: category
-    title: Основні розділи
+    blocks: []
+    half: true
+    title: Колонії
+    transparent: true
+    open: false
+  - type: category
+    blocks: []
+    half: true
+    title: Організації
+    transparent: true
+    open: false
+  - type: category
+    blocks: []
+    half: true
+    title: Посібники
+    transparent: true
+    open: false
     links:
       - guide
-      - rules
-      - world
-    blocks: []
-    transparent: true
   - type: category
-    title: Усі посібники
-    from: Посібники
-    open: false
     blocks: []
+    half: true
     transparent: true
+    open: false
+    title: Всесвіт
