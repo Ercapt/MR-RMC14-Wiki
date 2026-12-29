@@ -54,13 +54,23 @@ const BLOCKS = {
       ? `<figure class="wrap ${esc(b.align)}" style="width:${esc(b.width)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}"><figcaption>${esc(b.caption)}</figcaption></figure>`
       : `<figure class="${esc(b.align)}"><img src="${esc(b.src)}" alt="${esc(b.caption)}" style="width:${esc(b.width)}"><figcaption>${esc(b.caption)}</figcaption></figure>` },
   category: { label:'Згортувана категорія',
-    fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], transparent:['bool','Прозоре тло'], size:['select','Розмір назви',['small','normal','large','huge']], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], blocks:['blocks','Вміст'] },
+    fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], transparent:['bool','Прозоре тло'], size:['select','Розмір назви',['small','normal','large','huge']], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], half:['bool','Половина ширини (по дві в ряд)'], blocks:['blocks','Вміст'] },
     render: (b, d) => {
       const ids = b.from ? Object.keys(pages).filter(id => pages[id].category === b.from) : b.links || [];
       const list = ids.length ? '<ul>' + ids.map(id => `<li>${wiki(`[[${id}]]`)}</li>`).join('') + '</ul>' : '';
       return `<details id="${esc(slug(b.title || ''))}" class="${b.transparent ? 'transparent ' : ''}title-${esc(b.size || 'normal')}" ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
     } }
 };
-const render = (list, d) => (list || []).map(b => BLOCKS[b.type]
+const renderOne = (b, d) => BLOCKS[b.type]
   ? BLOCKS[b.type].render({...d[b.type], ...b}, d)
-  : `<p>Невідомий тип блоку: ${esc(b.type)}</p>`).join('');
+  : `<p>Невідомий тип блоку: ${esc(b.type)}</p>`;
+const render = (list, d) => {
+  let html = '', halves = '';
+  const flush = () => { if (halves) html += `<div class="halves">${halves}</div>`; halves = ''; };
+  for (const b of list || []) {
+    if (b.type === 'category' && {...d.category, ...b}.half) halves += renderOne(b, d);
+    else { flush(); html += renderOne(b, d); }
+  }
+  flush();
+  return html;
+};
