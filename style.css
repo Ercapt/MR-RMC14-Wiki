@@ -57,3 +57,4 @@ th{color:var(--accent);background:#171b21;border-bottom:2px solid var(--accent);
 tbody tr:nth-child(even){background:#ffffff08}
 tbody tr:hover{background:#f2b63218}
 .grid{overflow-x:auto;margin-bottom:6px}.grid>div{display:flex;gap:4px;margin-bottom:4px}.grid input{flex:1;min-width:90px}.grid>div:first-child input{color:var(--accent)}
+table.wide{display:table;width:100%;overflow-wrap:break-word}
