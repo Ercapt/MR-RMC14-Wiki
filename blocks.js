@@ -34,6 +34,13 @@ const BLOCKS = {
   header: { label:'Заголовок',
     fields:{ text:['line','Текст'], level:['select','Рівень',[2,3,4]], align:['select','Вирівнювання',ALIGN] },
     render: b => `<h${+b.level||2} class="${esc(b.align)}">${esc(b.text)}</h${+b.level||2}>` },
+  table: { label:'Таблиця',
+    fields:{ rows:['table','Клітинки (перший рядок: заголовки)'] },
+    render: b => {
+      const row = (r, tag) => `<tr>${r.map(c => `<${tag}>${DOMPurify.sanitize(marked.parseInline(wiki(String(c ?? ''))))}</${tag}>`).join('')}</tr>`;
+      const [head = [], ...body] = b.rows || [];
+      return `<table><thead>${row(head, 'th')}</thead><tbody>${body.map(r => row(r, 'td')).join('')}</tbody></table>`;
+    } },
   section: { label:'Лінія розділу',
     fields:{ text:['line','Назва розділу'] },
     render: b => `<h3 class="section">${esc(b.text)}</h3>` },

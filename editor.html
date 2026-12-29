@@ -36,6 +36,7 @@ function set(obj, key, value) {
 }
 function field(obj, key, [kind, label, options]) {
   if (kind === 'blocks') return el('div', {}, label, list(obj[key] ||= []));
+  if (kind === 'table') return table(obj[key] ||= [['', ''], ['', '']], label);
   const input = el(kind === 'area' ? 'textarea' : kind === 'select' || kind === 'bool' ? 'select' : 'input');
   if (input.tagName === 'SELECT') {
     input.append(el('option', {value:'', textContent:'з пресета'}));
@@ -51,6 +52,17 @@ function field(obj, key, [kind, label, options]) {
     set(obj, key, v);
   };
   return el('label', {}, label, input);
+}
+function table(rows, label) {
+  const change = fn => () => { fn(); dirty = true; draw(); };
+  const width = rows[0].length;
+  const grid = el('div', {className:'grid'}, ...rows.map(r => el('div', {}, ...r.map((value, i) =>
+    el('input', {value: value ?? '', oninput: e => { r[i] = e.target.value; dirty = true; preview(); }})))));
+  return el('div', {}, label, grid,
+    button('+ рядок', change(() => rows.push(Array(width).fill('')))),
+    button('+ стовпець', change(() => rows.forEach(r => r.push('')))),
+    button('− рядок', change(() => { if (rows.length > 1) rows.pop(); })),
+    button('− стовпець', change(() => { if (width > 1) rows.forEach(r => r.pop()); })));
 }
 function list(items) {
   const box = el('div');
@@ -74,7 +86,7 @@ function github() {
   const prefilled = isNew && full.length < 7000;
   if (!prefilled) navigator.clipboard.writeText(encode()).catch(() => alert('Не вдалося скопіювати. Скористайтеся кнопкою завантаження.'));
   window.open(prefilled ? full : isNew ? `${base}/new/${site.branch}/pages?filename=${id}.yml` : `${base}/edit/${site.branch}/pages/${id}.yml`, '_blank');
-  if (isNew) alert(`Нова сторінка: після мерджу додайте «${id}» у pages в site.yml.`);
+  if (isNew) alert('Нова сторінка з’явиться на сайті за кілька хвилин після коміту.');
 }
 function download() {
   el('a', {href:URL.createObjectURL(new Blob([encode()])), download:id + '.yml'}).click();
