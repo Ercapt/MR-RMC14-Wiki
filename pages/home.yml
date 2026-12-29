@@ -10,6 +10,7 @@ blocks:
     links:
       - guide
       - rules
+      - world
     blocks: []
     transparent: true
   - type: category
