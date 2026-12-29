@@ -11,6 +11,8 @@ input,textarea,select,button{font:inherit;background:var(--bg);color:var(--text)
 button{cursor:pointer;margin:0 4px 4px 0}
 label{display:block;font-size:14px;margin:6px 0}label>input,label>textarea,label>select{display:block;width:100%}
 textarea{min-height:110px}
+figure[data-img] img{cursor:ew-resize;touch-action:none;user-select:none}
+figure[data-img] img:hover,figure[data-img] img:active{outline:2px dashed var(--accent)}
 fieldset{border:1px solid #3a4a66;margin:0 0 12px;min-width:0}
 @media(max-width:800px){.ed{grid-template-columns:1fr}}
 </style>
@@ -26,6 +28,32 @@ let page, id, dirty = false;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const button = (text, onclick) => el('button', {type:'button', textContent:text, onclick});
 const encode = () => jsyaml.dump(page, {lineWidth:-1, noRefs:true});
+const renderImage = BLOCKS.image.render;
+BLOCKS.image.render = b => renderImage(b).replace('<figure ', '<figure data-img title="Потягніть убік, щоб змінити ширину. Подвійний клік: скинути" ');
+const imageBlocks = blocks => (blocks || []).flatMap(b => b.type === 'image' ? [b] : b.type === 'category' ? imageBlocks(b.blocks) : []);
+const blockOf = img => imageBlocks(page.blocks)[[...$('#content').querySelectorAll('figure[data-img]')].indexOf(img.parentElement)];
+function resize(e) {
+  const img = e.target;
+  if (e.button || !img.matches('figure[data-img] > img')) return;
+  e.preventDefault();
+  const block = blockOf(img), figure = img.parentElement, box = img.getBoundingClientRect();
+  const side = e.clientX < box.left + box.width / 2 ? -1 : 1;
+  const factor = getComputedStyle(figure).textAlign === 'center' ? 2 : 1;
+  let width;
+  img.setPointerCapture(e.pointerId);
+  img.onpointermove = m => {
+    const px = box.width + side * factor * (m.clientX - e.clientX);
+    width = Math.min(100, Math.max(5, Math.round(px / figure.clientWidth * 100))) + '%';
+    img.style.width = width;
+    figure.querySelector('figcaption').textContent = 'Ширина: ' + width;
+  };
+  img.onlostpointercapture = () => {
+    img.onpointermove = img.onlostpointercapture = null;
+    if (!width) return;
+    set(block, 'width', width);
+    draw();
+  };
+}
 function preview() {
   $('h1').textContent = page.title || '';
   $('#content').innerHTML = render(page.blocks, preset(page.preset).defaults);
@@ -101,6 +129,12 @@ function draw() {
     el('p', {}, button('Скопіювати та відкрити GitHub', github), button('Завантажити файл', download)));
   preview(); scrollTo(0, y);
 }
+$('#content').onpointerdown = resize;
+$('#content').ondblclick = e => {
+  if (!e.target.matches('figure[data-img] > img')) return;
+  set(blockOf(e.target), 'width', '');
+  draw();
+};
 $('#content').onclick = e => { if (e.target.closest('a')) e.preventDefault(); };
 onbeforeunload = e => { if (dirty) e.preventDefault(); };
 (async () => {
