@@ -29,7 +29,7 @@ details[open] summary{border-bottom:1px solid #30363d}
 :root{--accent:#f2b632}
 header{min-height:130px;flex-wrap:wrap;border:0;border-bottom:2px solid var(--accent);background:linear-gradient(90deg,#07090c 20%,#07090c66 60%,#07090ccc),#07090c url(images/header.jpg) center/cover}
 #brand{display:flex;align-items:center;gap:20px;font-size:40px;font-variant:normal}
-#brand:hover{text-decoration:none}#brand img{height:90px;max-width:220px;object-fit:contain}
+#brand:hover{text-decoration:none}#brand img{height:70px;max-width:220px;object-fit:contain}
 #search{flex:0 1 280px;margin-left:auto;background:#07090ccc}
 #create{font:inherit;cursor:pointer;background:#07090ccc;color:var(--accent);border:1px solid var(--accent);padding:8px 14px}
 nav section,#logo{background:#0e1115;border:1px solid #2a3038}
@@ -42,7 +42,7 @@ h2.side::before{content:"";display:inline-block;width:3px;height:1em;margin-righ
 #logo{max-width:100%;width:100%;padding:16px;margin:0}
 h1{border-color:var(--accent)}
 @media(max-width:760px){#brand{font-size:28px}#brand img{height:60px}#search{flex:1 1 100%;margin:0}}
-header{position:relative;display:grid;grid-template-columns:1fr 250px;align-content:center;gap:10px 24px;min-height:220px;background:#000 url(images/header.png) center/contain no-repeat}
+header{position:relative;display:grid;grid-template-columns:1fr 250px;align-content:center;gap:10px 24px;min-height:150px;box-sizing:border-box;padding-top:10px;padding-bottom:10px;background:#000 url(images/header.png) center/contain no-repeat}
 #brand{grid-row:span 2;align-self:center;justify-self:start}
 #search{margin:0;width:100%;align-self:end}
-@media(max-width:1000px){header{grid-template-columns:1fr;padding-top:200px;background-position:top}#brand{grid-row:auto}}
+@media(max-width:1000px){header{grid-template-columns:1fr;padding-top:150px;background-position:top;background-size:auto 140px}#brand{grid-row:auto}}
