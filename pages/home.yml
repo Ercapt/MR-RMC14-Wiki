@@ -13,6 +13,7 @@ blocks:
     title: Колонії
     transparent: true
     open: false
+    from: Колонії
   - type: category
     blocks: []
     half: true
