@@ -9,3 +9,7 @@ sidebar:
     - "home [[home|Головна сторінка]]"
     - "book [[guide|Посібник новачка]]"
     - "rules [[rules|Правила сервера]]"
+
+buttons:
+  - { text: Наш сайт, url: "https://ss14.com.ua" }
+  - { text: Наш Discord, url: "https://discord.gg/wRvCMCvRZQ" }

@@ -58,3 +58,5 @@ tbody tr:nth-child(even){background:#ffffff08}
 tbody tr:hover{background:#f2b63218}
 .grid{overflow-x:auto;margin-bottom:6px}.grid>div{display:flex;gap:4px;margin-bottom:4px}.grid input{flex:1;min-width:90px}.grid>div:first-child input{color:var(--accent)}
 table.wide{display:table;width:100%;overflow-wrap:break-word}
+.side-button{display:block;margin-top:10px;padding:10px 14px;text-align:center;font-weight:600;color:var(--accent);background:#0e1115;border:1px solid var(--accent)}
+.side-button:hover{background:var(--accent);color:#0e1115;text-decoration:none}

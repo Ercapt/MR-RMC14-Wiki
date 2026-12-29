@@ -70,7 +70,7 @@ $('#search').oninput = e => {
     await loadAll();
     $('#brand').innerHTML = `<img src="${esc(site.logo)}" alt="" onerror="this.remove()"><span>${esc(site.title)}</span>`;
     $('nav').innerHTML = Object.entries(site.sidebar).map(([t, l]) => `<section><h2 class="side">${esc(t)}</h2>${l.map(navItem).join('')}</section>`).join('') +
-      `<img id="logo" src="${esc(site.logo)}" alt="" onerror="this.remove()">`;
+      (site.buttons || []).map(b => `<a class="side-button" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.text)}</a>`).join('');
     show();
   } catch (e) { $('#content').textContent = e.message; }
 })();
