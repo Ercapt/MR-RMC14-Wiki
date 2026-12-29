@@ -20,6 +20,7 @@ blocks:
     title: Організації
     transparent: true
     open: false
+    from: Організації
   - type: category
     blocks: []
     half: true
@@ -34,3 +35,4 @@ blocks:
     transparent: true
     open: false
     title: Всесвіт
+    from: Всесвіт

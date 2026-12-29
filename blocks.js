@@ -42,6 +42,12 @@ const BLOCKS = {
       const [head = [], ...body] = b.rows || [];
       return `<table class="${b.wide ? 'wide' : ''}"><thead>${row(head, 'th')}</thead><tbody>${body.map(r => row(r, 'td')).join('')}</tbody></table>`;
     } },
+  infobox: { label:'Картка-довідка',
+    fields:{ title:['line','Заголовок картки'], image:['line','Картинка (images/…)'], rows:['table','Рядки: назва і значення'] },
+    render: b => {
+      const cell = c => DOMPurify.sanitize(marked.parseInline(wiki(String(c ?? ''))));
+      return `<aside class="infobox"><div class="infobox-title">${esc(b.title || 'Довідка')}</div>${b.image ? `<img src="${esc(b.image)}" alt="">` : ''}<dl>${(b.rows || []).map(([k, v]) => `<dt>${cell(k)}</dt><dd>${cell(v)}</dd>`).join('')}</dl></aside>`;
+    } },
   section: { label:'Лінія розділу',
     fields:{ text:['line','Назва розділу'] },
     render: b => `<h3 class="section" id="${esc(slug(b.text))}">${esc(b.text)}</h3>` },
