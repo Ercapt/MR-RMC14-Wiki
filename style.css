@@ -46,3 +46,7 @@ header{position:relative;display:grid;grid-template-columns:1fr 250px;align-cont
 #brand{grid-row:span 2;align-self:center;justify-self:start}
 #search{margin:0;width:100%;align-self:end}
 @media(max-width:1000px){header{grid-template-columns:1fr;padding-top:150px;background-position:top;background-size:auto 140px}#brand{grid-row:auto}}
+
+h3.section{clear:both;display:flex;align-items:center;gap:10px;margin:24px 0 12px;border:0;font-size:18px}
+h3.section::before{content:"";width:14px;height:16px;flex:none;background:var(--accent);clip-path:polygon(35% 0,60% 0,25% 100%,0 100%,35% 0,75% 0,100% 0,65% 100%,40% 100%,75% 0)}
+h3.section::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--accent),#f2b63233)}
