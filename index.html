@@ -47,7 +47,16 @@ function show() {
     return `<a href="https://github.com/${site.repo}/${a}/${site.branch}/pages/${encodeURIComponent(id)}.yml">${label}</a>`;
   }).join('');
   $('#content').innerHTML = render(page.blocks, p.defaults);
+  jump();
 }
+
+function jump() {
+  const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  for (let e = target; e; e = e.parentElement) if (e.tagName === 'DETAILS') e.open = true;
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange', jump);
 
 $('#create').onclick = () => {
   const n = prompt('Назва файлу латиницею, напр. weapons')?.trim();

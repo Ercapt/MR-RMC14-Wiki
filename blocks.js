@@ -14,8 +14,9 @@ async function loadAll() {
     catch (e) { pages[id] = {title:id, blocks:[{type:'text', text:esc(e.message)}]}; }
   }));
 }
-const wiki = s => String(s).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) =>
-  `<a href="?p=${id}" class="${pages[id] ? '' : 'missing'}">${esc(label || pages[id]?.title || id)}</a>`);
+const slug = s => String(s).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+const wiki = s => String(s).replace(/\[\[([\w-]+)(?:#([^\]|]+))?(?:\|([^\]]+))?\]\]/g, (_, id, anchor, label) =>
+  `<a href="?p=${id}${anchor ? '#' + encodeURIComponent(slug(anchor)) : ''}" class="${pages[id] ? '' : 'missing'}">${esc(label || anchor || pages[id]?.title || id)}</a>`);
 const md = s => DOMPurify.sanitize(marked.parse(wiki(String(s ?? '').replaceAll('{pages}', site.pages.length))));
 
 function preset(name) {
@@ -43,7 +44,7 @@ const BLOCKS = {
     } },
   section: { label:'Лінія розділу',
     fields:{ text:['line','Назва розділу'] },
-    render: b => `<h3 class="section">${esc(b.text)}</h3>` },
+    render: b => `<h3 class="section" id="${esc(slug(b.text))}">${esc(b.text)}</h3>` },
   text: { label:'Текст',
     fields:{ text:['area','Текст'], size:['select','Розмір',['small','normal','large','huge']], align:['select','Вирівнювання',ALIGN] },
     render: b => `<div class="${esc(b.size)} ${esc(b.align)}">${[].concat(b.text ?? '').map(md).join('')}</div>` },
@@ -55,7 +56,7 @@ const BLOCKS = {
     render: (b, d) => {
       const ids = b.from ? Object.keys(pages).filter(id => pages[id].category === b.from) : b.links || [];
       const list = ids.length ? '<ul>' + ids.map(id => `<li>${wiki(`[[${id}]]`)}</li>`).join('') + '</ul>' : '';
-      return `<details class="${b.transparent ? 'transparent ' : ''}title-${esc(b.size || 'normal')}" ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
+      return `<details id="${esc(slug(b.title || ''))}" class="${b.transparent ? 'transparent ' : ''}title-${esc(b.size || 'normal')}" ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
     } }
 };
 const render = (list, d) => (list || []).map(b => BLOCKS[b.type]
