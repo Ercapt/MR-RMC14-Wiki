@@ -10,7 +10,7 @@ blocks:
 
       Кордони держав і сектор, у якому відбуваються події гри, показано на інтерактивній [зоряній мапі](https://ercapt.github.io/MR-RMC14-Starmap/).
   - type: section
-    text: Сектор Нейроїд (Зефірон)
+    text: Сектор Нейроїд
   - type: text
     text: |-
       Події гри відбуваються в секторі Нейроїд, відомому також як Зефірон. Здебільшого він лежить за Зовнішнім кільцем, на фронтирі відомого космосу.
@@ -68,7 +68,7 @@ blocks:
     text: Вестон-Ямада
   - type: image
     src: images/WEYA-Emblem.png
-    width: 16%
+    width: 12%
     align: left
     wrap: true
   - type: text
