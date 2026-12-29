@@ -63,7 +63,8 @@ const BLOCKS = {
     fields:{ title:['line','Назва'], open:['bool','Відкрита одразу'], transparent:['bool','Прозоре тло'], size:['select','Розмір назви',['small','normal','large','huge']], links:['list','Сторінки через кому'], from:['line','Або всі з категорії'], half:['bool','Половина ширини (по дві в ряд)'], blocks:['blocks','Вміст'] },
     render: (b, d) => {
       const ids = b.from ? Object.keys(pages).filter(id => pages[id].category === b.from) : b.links || [];
-      const list = ids.length ? '<ul>' + ids.map(id => `<li>${wiki(`[[${id}]]`)}</li>`).join('') + '</ul>' : '';
+      const sorted = [...ids].sort((a, b) => (pages[a]?.title || a).localeCompare(pages[b]?.title || b, 'uk'));
+      const list = ids.length ? '<ul class="links">' + sorted.map(id => `<li>${wiki(`[[${id}]]`)}</li>`).join('') + '</ul>' : '';
       return `<details id="${esc(slug(b.title || ''))}" class="${b.transparent ? 'transparent ' : ''}title-${esc(b.size || 'normal')}" ${b.open ? 'open' : ''}><summary>${esc(b.title)}</summary>${list}${render(b.blocks, d)}</details>`;
     } }
 };
