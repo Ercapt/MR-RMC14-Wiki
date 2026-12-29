@@ -49,7 +49,7 @@ blocks:
     text: Вестон-Ямада
   - type: image
     src: images/WEYA-Emblem.png
-    width: 16%
+    width: 12%
     align: left
     wrap: true
   - type: text
