@@ -7,6 +7,8 @@ pages: [guide, home, rules, world]
 sidebar:
   Навігація:
     - "home [[home|Головна сторінка]]"
+    - "dot [[world|Світ]]"
+    - 'pin <a href="https://ercapt.github.io/MR-RMC14-Starmap/" target="_blank" rel="noopener">Мапа</a>'
     - "book [[guide|Посібник новачка]]"
     - "rules [[rules|Правила сервера]]"
 
