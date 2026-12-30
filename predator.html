@@ -14,17 +14,32 @@ a{color:#f2b632}
 <body>
 <h1>Полювання</h1>
 <canvas id="c" width="800" height="450"></canvas>
-<p>Наведи приціл і натисніть. Не дайте утекти морпіхам. <a href="index.html">Назад до вікі</a></p>
+<p>Наведіть приціл і натисніть. Не дайте утекти морпіхам. <a href="index.html">Назад до вікі</a></p>
 <script>
 const canvas = document.getElementById('c'), c = canvas.getContext('2d');
+function trim(i) {
+  const k = document.createElement('canvas'), g = k.getContext('2d');
+  k.width = i.width; k.height = i.height; g.drawImage(i, 0, 0);
+  let l = i.width, t = i.height, r = 0, b = 0;
+  try {
+    const d = g.getImageData(0, 0, i.width, i.height).data;
+    for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++)
+      if (d[(y * i.width + x) * 4 + 3]) { l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + 1); b = Math.max(b, y + 1); }
+  } catch { return i; }
+  const out = document.createElement('canvas');
+  out.width = r - l; out.height = b - t;
+  out.getContext('2d').drawImage(k, l, t, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
 const marineImg = new Image();
-let hasImg = false;
-marineImg.onload = () => hasImg = true;
-marineImg.src = 'images/game/marine.png';
+let sprite;
+marineImg.onload = () => sprite = trim(marineImg);
+marineImg.src = 'images/marine.png';
 let state = 'ready', score, escaped, marines, spawn, time, shot = 0, ended = 0, best = 0;
 let aim = {x:400, y:225};
 try { best = +localStorage.getItem('predator') || 0; } catch {}
-function reset() { score = 0; escaped = 0; marines = []; spawn = 0; time = 0; }
+let energy = 100;
+function reset() { energy = 100; score = 0; escaped = 0; marines = []; spawn = 0; time = 0; }
 function rect(color, x, y, w, h) { c.fillStyle = color; c.fillRect(x, y, w, h); }
 function point(e) {
   const r = canvas.getBoundingClientRect();
@@ -37,13 +52,15 @@ canvas.addEventListener('pointerdown', e => {
     if (performance.now() - ended > 700) { reset(); state = 'run'; }
     return;
   }
-  if (time - shot < 0.35) return;
+  if (time - shot < 0.25 || energy < 20) return;
+  energy -= 20;
   shot = time;
   const hit = marines.findLast(m => !m.dead && Math.abs(aim.x - m.x - 18) < 26 && Math.abs(aim.y - m.y - 25) < 33);
-  if (hit) { hit.dead = 0.3; score++; }
+  if (hit) { hit.dead = 0.3; score++; energy = Math.min(100, energy + 10); }
 });
 function update(dt) {
   time += dt; spawn -= dt;
+  energy = Math.min(100, energy + 12 * dt);
   if (spawn <= 0) {
     const dir = Math.random() < 0.5 ? 1 : -1;
     const speed = 140 + Math.min(time * 4, 260) + Math.random() * 60;
@@ -65,7 +82,11 @@ function update(dt) {
 function marine(m) {
   if (m.dead) return rect('#7dffb0', m.x, m.y + 8, 36, 34);
   c.save(); c.translate(m.x + 18, m.y); c.scale(Math.sign(m.v), 1);
-  if (hasImg) c.drawImage(marineImg, -18, 0, 36, 50);
+  if (sprite) {
+    const width = 50 * sprite.width / sprite.height;
+    c.imageSmoothingEnabled = false;
+    c.drawImage(sprite, -width / 2, 0, width, 50);
+  }
   else {
     const step = Math.floor(time * 10 + m.y) % 2;
     rect('#56652f', -10, 0, 20, 12); rect('#d9a577', -4, 10, 12, 8);
@@ -79,11 +100,15 @@ function draw() {
   for (let i = 0; i < 16; i++) rect('#0f2419', i * 53 + (i % 3) * 7, 40 + (i % 4) * 25, 14, 410);
   marines.slice().sort((a, b) => a.y - b.y).forEach(marine);
   const dots = [[aim.x, aim.y - 9], [aim.x - 8, aim.y + 6], [aim.x + 8, aim.y + 6]];
-  c.strokeStyle = '#f003'; c.beginPath(); c.moveTo(0, 450); c.lineTo(aim.x, aim.y); c.stroke();
   c.fillStyle = '#f22';
   for (const [x, y] of dots) { c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fill(); }
   c.fillStyle = '#eee'; c.font = '18px monospace'; c.textAlign = 'left';
   if (state !== 'ready') c.fillText(`Трофеї: ${score}  Утекли: ${escaped}/5  Рекорд: ${best}`, 14, 26);
+  if (state === 'run') {
+    c.fillText('Енергія', 14, 430);
+    for (let i = 0; i < 5; i++) rect(energy >= (i + 1) * 20 ? '#f22' : '#3a1111', 110 + i * 34, 417, 28, 14);
+    c.fillStyle = '#eee';
+  }
   c.textAlign = 'center';
   if (state === 'ready') c.fillText('Натисніть, щоб почати полювання', 400, 200);
   if (state === 'over') {

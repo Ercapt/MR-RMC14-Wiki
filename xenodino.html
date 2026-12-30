@@ -18,11 +18,25 @@ a{color:#f2b632}
 <script>
 const canvas = document.getElementById('c'), c = canvas.getContext('2d');
 const GROUND = 210, START = 320;
+function trim(i) {
+  const k = document.createElement('canvas'), g = k.getContext('2d');
+  k.width = i.width; k.height = i.height; g.drawImage(i, 0, 0);
+  let l = i.width, t = i.height, r = 0, b = 0;
+  try {
+    const d = g.getImageData(0, 0, i.width, i.height).data;
+    for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++)
+      if (d[(y * i.width + x) * 4 + 3]) { l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + 1); b = Math.max(b, y + 1); }
+  } catch { return i; }
+  const out = document.createElement('canvas');
+  out.width = r - l; out.height = b - t;
+  out.getContext('2d').drawImage(k, l, t, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
 const img = {};
 for (const name of ['marine', 'egg', 'hugger']) {
   const i = new Image();
-  i.onload = () => img[name] = i;
-  i.src = `images/game/${name}.png`;
+  i.onload = () => img[name] = trim(i);
+  i.src = `images/${name}.png`;
 }
 let state = 'ready', y, vy, speed, score, things, gap, time, last = 0, best = 0;
 try { best = +localStorage.getItem('xenodino') || 0; } catch {}
@@ -36,7 +50,12 @@ function press() {
 }
 function rect(color, x, y, w, h) { c.fillStyle = color; c.fillRect(x, y, w, h); }
 function sprite(name, x, y, w, h) {
-  if (img[name]) return c.drawImage(img[name], x, y, w, h), true;
+  const s = img[name];
+  if (!s) return;
+  const width = h * s.width / s.height;
+  c.imageSmoothingEnabled = false;
+  c.drawImage(s, x + (w - width) / 2, y, width, h);
+  return true;
 }
 function marine() {
   const x = 60, top = y - 50, step = y === GROUND && Math.floor(time * 10) % 2;
@@ -54,7 +73,7 @@ function obstacle(o) {
     rect('#2d3a1f', o.x + o.w / 2 - 2, top, 4, o.h / 3);
   } else {
     rect('#c9a98a', o.x + 10, top + 4, o.w - 20, o.h - 10);
-    for (let k = 0; k < 4; k++) rect('#c9a98a', o.x + k * 11, top + o.h - 8, 4, 8);
+    for (let k = 0; k < 4; k++) rect('#c9a98a', o.x + k * 8, top + o.h - 8, 4, 8);
     rect('#a88a70', o.x + o.w - 8, top, 8, 6);
   }
 }
@@ -65,7 +84,7 @@ function update(dt) {
   vy += 1800 * dt; y = Math.min(y + vy * dt, GROUND); if (y === GROUND) vy = 0;
   gap -= speed * dt;
   if (gap <= 0) {
-    things.push(Math.random() < 0.6 ? {type:'egg', x:800, w:26, h:28 + Math.random() * 14} : {type:'hugger', x:800, w:40, h:22});
+    things.push(Math.random() < 0.6 ? {type:'egg', x:800, w:28, h:28 + Math.random() * 14} : {type:'hugger', x:800, w:28, h:24});
     gap = speed * (0.85 + Math.random() * 0.9);
   }
   for (const o of things) o.x -= speed * dt;
