@@ -83,8 +83,12 @@ $('#search').oninput = e => {
 (async () => {
   try {
     await loadAll();
-    $('#brand').innerHTML = `<img src="${esc(site.logo)}" alt="" onerror="this.remove()"><span>${esc(site.title)}</span>`;
-    $('nav').innerHTML = Object.entries(site.sidebar).map(([t, l]) => `<section><h2 class="side">${esc(t)}</h2>${l.map(navItem).join('')}</section>`).join('') +
+    const hive = pages[new URLSearchParams(location.search).get('p') || site.home]?.category === 'Вулик';
+    document.body.classList.toggle('hive', hive);
+    $('#brand').innerHTML = `<img src="${esc(hive ? 'images/hive/eggmorph.png' : site.logo)}" alt="" onerror="this.remove()"><span>${esc(hive ? 'Вулик' : site.title)}</span>`;
+    if (hive) $('#brand').href = '?p=hive';
+    $('nav').innerHTML = `<a class="side-button hive-switch" href="?p=${hive ? site.home : 'hive'}">${hive ? 'Повернутися на корабель' : 'Перейти у вулик'}</a>` +
+      Object.entries((hive && site.hive_sidebar) || site.sidebar).map(([t, l]) => `<section><h2 class="side">${esc(t)}</h2>${l.map(navItem).join('')}</section>`).join('') +
       (site.buttons || []).map(b => `<a class="side-button" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.text)}</a>`).join('');
     show();
   } catch (e) { $('#content').textContent = e.message; }

@@ -3,7 +3,7 @@ repo: Ercapt/MR-RMC14-Wiki
 branch: main
 logo: images/logo.png
 home: home
-pages: [anchor, chance, cmb, fiorina, guide, home, hybrisa, icb, ilrc, kutjevo, lazarus, list-of-rules, rules-rifleman, rules, shiva, solaris, sorokyne, trijent, varadero, world]
+pages: [anchor, chance, cmb, fiorina, guide, hive, home, hybrisa, icb, ilrc, kutjevo, lazarus, list-of-rules, rules-rifleman, rules, shiva, solaris, sorokyne, trijent, varadero, world]
 sidebar:
   Навігація:
     - "home [[home|Головна сторінка]]"
@@ -11,6 +11,11 @@ sidebar:
     - 'pin <a href="https://ercapt.github.io/MR-RMC14-Starmap/" target="_blank" rel="noopener">Мапа</a>'
     - "book [[guide|Посібник новачка]]"
     - "rules [[rules|Правила сервера]]"
+
+hive_sidebar:
+  Вулик:
+    - "home [[hive|Серце Вулика]]"
+    - "book [[guide#Ксеноморфи|Касти]]"
 
 buttons:
   - { text: Наш сайт, url: "https://ss14.com.ua" }

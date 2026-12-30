@@ -1,0 +1,9 @@
+preset: article
+title: Вулик
+category: Вулик
+blocks:
+  - type: section
+    text: Серце Вулика
+  - type: text
+    text: |-
+      Тут зібрано все про **ксеноморфів**. Вулик діє як єдине ціле, а очолює його **Королева**.
