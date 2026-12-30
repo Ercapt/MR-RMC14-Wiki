@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XenoDino</title>
+<style>
+body{margin:0;background:#000;color:#eee;font:16px system-ui,sans-serif;text-align:center;padding:16px}
+h1{color:#f2b632;margin:8px}
+canvas{width:100%;max-width:900px;border:1px solid #f2b632;background:#0e1115;touch-action:none;image-rendering:pixelated}
+a{color:#f2b632}
+</style>
+</head>
+<body>
+<h1>XenoDino</h1>
+<canvas id="c" width="800" height="250"></canvas>
+<p>Пробіл, ↑ або дотик: стрибок. <a href="index.html">Назад до вікі</a></p>
+<script>
+const canvas = document.getElementById('c'), c = canvas.getContext('2d');
+const GROUND = 210, START = 320;
+const img = {};
+for (const name of ['marine', 'egg', 'hugger']) {
+  const i = new Image();
+  i.onload = () => img[name] = i;
+  i.src = `images/game/${name}.png`;
+}
+let state = 'ready', y, vy, speed, score, things, gap, time, last = 0, best = 0;
+try { best = +localStorage.getItem('xenodino') || 0; } catch {}
+
+function reset() { y = GROUND; vy = 0; speed = START; score = 0; things = []; gap = 500; time = 0; }
+function press() {
+  if (state !== 'run') {
+    if (state === 'over' && performance.now() - last < 500) return;
+    reset(); state = 'run';
+  } else if (y === GROUND) vy = -620;
+}
+function rect(color, x, y, w, h) { c.fillStyle = color; c.fillRect(x, y, w, h); }
+function sprite(name, x, y, w, h) {
+  if (img[name]) return c.drawImage(img[name], x, y, w, h), true;
+}
+function marine() {
+  const x = 60, top = y - 50, step = y === GROUND && Math.floor(time * 10) % 2;
+  if (sprite('marine', x, top, 36, 50)) return;
+  rect('#56652f', x + 8, top, 20, 12); rect('#d9a577', x + 14, top + 10, 12, 8);
+  rect('#6b7a3a', x + 8, top + 18, 18, 20); rect('#999', x + 16, top + 24, 22, 5);
+  rect('#3f4a24', x + 8 - step * 4, top + 38, 7, 12); rect('#3f4a24', x + 20 + step * 4, top + 38, 7, 12);
+}
+function obstacle(o) {
+  const top = GROUND - o.h;
+  if (sprite(o.type, o.x, top, o.w, o.h)) return;
+  if (o.type === 'egg') {
+    c.fillStyle = '#7a8c5a'; c.beginPath();
+    c.ellipse(o.x + o.w / 2, top + o.h / 2, o.w / 2, o.h / 2, 0, 0, 7); c.fill();
+    rect('#2d3a1f', o.x + o.w / 2 - 2, top, 4, o.h / 3);
+  } else {
+    rect('#c9a98a', o.x + 10, top + 4, o.w - 20, o.h - 10);
+    for (let k = 0; k < 4; k++) rect('#c9a98a', o.x + k * 11, top + o.h - 8, 4, 8);
+    rect('#a88a70', o.x + o.w - 8, top, 8, 6);
+  }
+}
+function update(dt) {
+  time += dt;
+  speed = START + Math.min(time * 8, 480);
+  score += dt * speed / START;
+  vy += 1800 * dt; y = Math.min(y + vy * dt, GROUND); if (y === GROUND) vy = 0;
+  gap -= speed * dt;
+  if (gap <= 0) {
+    things.push(Math.random() < 0.6 ? {type:'egg', x:800, w:26, h:28 + Math.random() * 14} : {type:'hugger', x:800, w:40, h:22});
+    gap = speed * (0.85 + Math.random() * 0.9);
+  }
+  for (const o of things) o.x -= speed * dt;
+  things = things.filter(o => o.x > -50);
+  if (things.some(o => o.x < 90 && o.x + o.w > 70 && y > GROUND - o.h + 6)) {
+    state = 'over'; last = performance.now();
+    best = Math.max(best, Math.floor(score));
+    try { localStorage.setItem('xenodino', best); } catch {}
+  }
+}
+function draw() {
+  c.clearRect(0, 0, 800, 250);
+  rect('#f2b632', 0, GROUND, 800, 2);
+  for (let x = -((time * speed) % 60); x < 800; x += 60) rect('#4a3d1c', x, GROUND + 12, 24, 3);
+  things.forEach(obstacle); marine();
+  c.fillStyle = '#eee'; c.font = '18px monospace'; c.textAlign = 'right';
+  c.fillText(`Бали: ${Math.floor(score)}  Рекорд: ${best}`, 785, 26);
+  c.textAlign = 'center';
+  if (state === 'ready') c.fillText('Натисніть пробіл або торкніться, щоб почати', 400, 100);
+  if (state === 'over') {
+    c.fillText(`Морпіха схопили! Ваш результат: ${Math.floor(score)}`, 400, 90);
+    c.fillText('Ще раз: пробіл або клік', 400, 120);
+  }
+}
+let prev = performance.now();
+function loop(now) {
+  const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
+  if (state === 'run') update(dt);
+  draw(); requestAnimationFrame(loop);
+}
+addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); if (!e.repeat) press(); }
+});
+canvas.addEventListener('pointerdown', e => { e.preventDefault(); press(); });
+reset(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

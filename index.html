@@ -65,6 +65,12 @@ $('#create').onclick = () => {
   location.href = 'editor.html?p=' + n;
 };
 
+$('#search').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const secret = {xenodino:'xenodino.html', yautja:'predator.html'}[e.target.value.trim().toLowerCase()];
+  if (secret) location.href = secret;
+});
+
 $('#search').oninput = e => {
   const q = e.target.value.trim().toLowerCase();
   if (!q) return show();

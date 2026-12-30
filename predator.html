@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полювання</title>
+<style>
+body{margin:0;background:#000;color:#eee;font:16px system-ui,sans-serif;text-align:center;padding:16px}
+h1{color:#d22;margin:8px}
+canvas{width:100%;max-width:900px;border:1px solid #d22;background:#08140f;cursor:none;touch-action:none;image-rendering:pixelated}
+a{color:#f2b632}
+</style>
+</head>
+<body>
+<h1>Полювання</h1>
+<canvas id="c" width="800" height="450"></canvas>
+<p>Наведи приціл і натисніть. Не дайте утекти морпіхам. <a href="index.html">Назад до вікі</a></p>
+<script>
+const canvas = document.getElementById('c'), c = canvas.getContext('2d');
+const marineImg = new Image();
+let hasImg = false;
+marineImg.onload = () => hasImg = true;
+marineImg.src = 'images/game/marine.png';
+let state = 'ready', score, escaped, marines, spawn, time, shot = 0, ended = 0, best = 0;
+let aim = {x:400, y:225};
+try { best = +localStorage.getItem('predator') || 0; } catch {}
+function reset() { score = 0; escaped = 0; marines = []; spawn = 0; time = 0; }
+function rect(color, x, y, w, h) { c.fillStyle = color; c.fillRect(x, y, w, h); }
+function point(e) {
+  const r = canvas.getBoundingClientRect();
+  aim = {x:(e.clientX - r.left) * 800 / r.width, y:(e.clientY - r.top) * 450 / r.height};
+}
+canvas.addEventListener('pointermove', point);
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault(); point(e);
+  if (state !== 'run') {
+    if (performance.now() - ended > 700) { reset(); state = 'run'; }
+    return;
+  }
+  if (time - shot < 0.35) return;
+  shot = time;
+  const hit = marines.findLast(m => !m.dead && Math.abs(aim.x - m.x - 18) < 26 && Math.abs(aim.y - m.y - 25) < 33);
+  if (hit) { hit.dead = 0.3; score++; }
+});
+function update(dt) {
+  time += dt; spawn -= dt;
+  if (spawn <= 0) {
+    const dir = Math.random() < 0.5 ? 1 : -1;
+    const speed = 140 + Math.min(time * 4, 260) + Math.random() * 60;
+    marines.push({x: dir > 0 ? -40 : 804, y: 180 + Math.random() * 210, v: speed * dir, dead: 0});
+    spawn = Math.max(0.45, 1.6 - time / 60) * (0.7 + Math.random() * 0.6);
+  }
+  for (const m of marines) {
+    if (m.dead) { m.dead -= dt; if (m.dead <= 0) m.gone = true; continue; }
+    m.x += m.v * dt;
+    if (m.x < -45 || m.x > 810) { m.gone = true; escaped++; }
+  }
+  marines = marines.filter(m => !m.gone);
+  if (escaped >= 5) {
+    state = 'over'; ended = performance.now();
+    best = Math.max(best, score);
+    try { localStorage.setItem('predator', best); } catch {}
+  }
+}
+function marine(m) {
+  if (m.dead) return rect('#7dffb0', m.x, m.y + 8, 36, 34);
+  c.save(); c.translate(m.x + 18, m.y); c.scale(Math.sign(m.v), 1);
+  if (hasImg) c.drawImage(marineImg, -18, 0, 36, 50);
+  else {
+    const step = Math.floor(time * 10 + m.y) % 2;
+    rect('#56652f', -10, 0, 20, 12); rect('#d9a577', -4, 10, 12, 8);
+    rect('#6b7a3a', -10, 18, 18, 20); rect('#999', -2, 24, 22, 5);
+    rect('#3f4a24', -10 - step * 4, 38, 7, 12); rect('#3f4a24', 2 + step * 4, 38, 7, 12);
+  }
+  c.restore();
+}
+function draw() {
+  c.clearRect(0, 0, 800, 450);
+  for (let i = 0; i < 16; i++) rect('#0f2419', i * 53 + (i % 3) * 7, 40 + (i % 4) * 25, 14, 410);
+  marines.slice().sort((a, b) => a.y - b.y).forEach(marine);
+  const dots = [[aim.x, aim.y - 9], [aim.x - 8, aim.y + 6], [aim.x + 8, aim.y + 6]];
+  c.strokeStyle = '#f003'; c.beginPath(); c.moveTo(0, 450); c.lineTo(aim.x, aim.y); c.stroke();
+  c.fillStyle = '#f22';
+  for (const [x, y] of dots) { c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fill(); }
+  c.fillStyle = '#eee'; c.font = '18px monospace'; c.textAlign = 'left';
+  if (state !== 'ready') c.fillText(`Трофеї: ${score}  Утекли: ${escaped}/5  Рекорд: ${best}`, 14, 26);
+  c.textAlign = 'center';
+  if (state === 'ready') c.fillText('Натисніть, щоб почати полювання', 400, 200);
+  if (state === 'over') {
+    c.fillText(`Здобич утекла. Трофеїв: ${score}`, 400, 190);
+    c.fillText('Натисніть, щоб почати знову', 400, 222);
+  }
+}
+let prev = performance.now();
+function loop(now) {
+  const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
+  if (state === 'run') update(dt);
+  draw(); requestAnimationFrame(loop);
+}
+reset(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
