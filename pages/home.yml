@@ -29,6 +29,7 @@ blocks:
     open: false
     links:
       - guide
+      - list-of-rules
   - type: category
     blocks: []
     half: true
