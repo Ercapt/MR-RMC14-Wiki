@@ -83,9 +83,15 @@ $('#search').oninput = e => {
 (async () => {
   try {
     await loadAll();
-    const hive = pages[new URLSearchParams(location.search).get('p') || site.home]?.category === 'Вулик';
+    const id = new URLSearchParams(location.search).get('p') || site.home;
+    let hive = pages[id]?.category === 'Вулик';
+    try {
+      if (hive) sessionStorage.setItem('hive', '1');
+      else if (id === site.home) sessionStorage.removeItem('hive');
+      else hive = sessionStorage.getItem('hive') === '1';
+    } catch {}
     document.body.classList.toggle('hive', hive);
-    $('#brand').innerHTML = `<img src="${esc(hive ? 'images/hive/eggmorph.png' : site.logo)}" alt="" onerror="this.remove()"><span>${esc(hive ? 'Вулик' : site.title)}</span>`;
+    $('#brand').innerHTML = `<img src="${esc(hive ? 'images/hive/core.png' : site.logo)}" alt="" onerror="this.remove()"><span>${esc(hive ? 'Вулик' : site.title)}</span>`;
     if (hive) $('#brand').href = '?p=hive';
     $('nav').innerHTML = `<a class="side-button hive-switch" href="?p=${hive ? site.home : 'hive'}">${hive ? 'Повернутися на корабель' : 'Перейти у вулик'}</a>` +
       Object.entries((hive && site.hive_sidebar) || site.sidebar).map(([t, l]) => `<section><h2 class="side">${esc(t)}</h2>${l.map(navItem).join('')}</section>`).join('') +
