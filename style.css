@@ -104,4 +104,3 @@ body.hive{--bg:#0b0710;--panel:#150f1d;--card:#1b1226;--text:#e6def0;--link:#b58
 .hive nav section,.hive .side-button,.hive table,.hive th{background:#130c1d}
 .hive .side-button:hover{background:var(--accent);color:#0b0710}
 .hive h2.side{border-color:#3d2460}
-.hive header{--accent:#f2b632}

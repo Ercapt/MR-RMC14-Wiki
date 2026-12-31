@@ -2,8 +2,19 @@ preset: article
 title: Вулик
 category: Вулик
 blocks:
+  - type: text
+    text: Вітаємо у вулику ксестро, оберіть що бажаєте знати з розуму вулика.
   - type: section
     text: Серце Вулика
-  - type: text
-    text: |-
-      Тут зібрано все про **ксеноморфів**. Вулик діє як єдине ціле, а очолює його **Королева**.
+  - type: category
+    blocks: []
+    title: Про вулик
+    half: false
+  - type: category
+    blocks: []
+    half: true
+    title: Касти
+  - type: category
+    blocks: []
+    half: true
+    title: Посібники
