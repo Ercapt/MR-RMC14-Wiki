@@ -23,6 +23,7 @@ fieldset{border:1px solid #3a4a66;margin:0 0 12px;min-width:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script src="blocks.js"></script>
+<script src="rsi.js"></script>
 <script>
 let page, id, dirty = false;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -64,7 +65,25 @@ function set(obj, key, value) {
   if (value === '' || (Array.isArray(value) && !value.length)) delete obj[key]; else obj[key] = value;
   dirty = true; preview();
 }
+const refreshStates = new WeakMap();
+function stateField(obj, label) {
+  const select = el('select', {onchange: () => set(obj, 'state', select.value)});
+  const fill = async () => {
+    const show = (names, empty) => {
+      select.replaceChildren(el('option', {value:'', textContent:empty}), ...names.map(n => el('option', {value:n, textContent:n})));
+      if (obj.state && !names.includes(obj.state)) select.append(el('option', {value:obj.state, textContent:obj.state + ' (немає в теці)'}));
+      select.value = obj.state || '';
+    };
+    if (!obj.src) return show([], 'спершу вкажіть теку');
+    try { show((await rsiMeta(obj.src)).states.map(s => s.name), 'перший у списку'); }
+    catch (e) { show([], 'не знайдено meta.json'); }
+  };
+  refreshStates.set(obj, fill);
+  fill();
+  return el('label', {}, label, select);
+}
 function field(obj, key, [kind, label, options]) {
+  if (kind === 'state') return stateField(obj, label);
   if (kind === 'blocks') return el('div', {}, label, list(obj[key] ||= []));
   if (kind === 'table') return table(obj[key] ||= [['', ''], ['', '']], label);
   const input = el(kind === 'area' ? 'textarea' : kind === 'select' || kind === 'bool' ? 'select' : 'input');
@@ -81,6 +100,7 @@ function field(obj, key, [kind, label, options]) {
     else if (key === 'level' && v) v = +v;
     set(obj, key, v);
   };
+  if (key === 'src') input.onchange = () => refreshStates.get(obj)?.();
   return el('label', {}, label, input);
 }
 function table(rows, label) {
