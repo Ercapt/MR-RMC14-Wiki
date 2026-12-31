@@ -3,7 +3,7 @@ repo: Ercapt/MR-RMC14-Wiki
 branch: main
 logo: images/logo.png
 home: home
-pages: [anchor, chance, cmb, fiorina, guide, hive, home, hybrisa, icb, ilrc, kutjevo, lazarus, list-of-rules, rules-rifleman, rules, shiva, solaris, sorokyne, t1, trijent, varadero, world]
+pages: [anchor, chance, cmb, fiorina, guide, hive, home, hybrisa, icb, ilrc, kutjevo, lazarus, list-of-rules, rules-rifleman, rules, shiva, solaris, sorokyne, castes, trijent, varadero, world]
 sidebar:
   Навігація:
     - "home [[home|Головна сторінка]]"
@@ -15,7 +15,7 @@ sidebar:
 hive_sidebar:
   Вулик:
     - "home [[hive|Серце Вулика]]"
-    - "book [[t1|Касти T1]]"
+    - "book [[castes|Касти]]"
 
 buttons:
   - { text: Наш сайт, url: "https://ss14.com.ua" }

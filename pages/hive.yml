@@ -14,7 +14,7 @@ blocks:
     blocks: []
     half: true
     title: Касти
-    links: [t1]
+    links: [castes]
   - type: category
     blocks: []
     half: true
