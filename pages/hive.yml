@@ -11,6 +11,8 @@ blocks:
     half: true
     links:
       - castes
+      - queen
+      - king
     title: Ксеноморфи
   - type: category
     blocks: []
