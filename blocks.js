@@ -81,3 +81,13 @@ const render = (list, d) => {
   flush();
   return html;
 };
+
+document.addEventListener('load', e => {
+  const img = e.target;
+  if (img.tagName !== 'IMG' || img.naturalWidth > 128) return;
+  img.style.imageRendering = 'pixelated';
+  const box = img.closest('.infobox');
+  if (!box) return;
+  img.style.width = img.naturalWidth * Math.max(1, Math.floor(box.clientWidth / img.naturalWidth)) + 'px';
+  img.style.margin = '0 auto';
+}, true);
