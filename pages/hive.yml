@@ -18,3 +18,6 @@ blocks:
     blocks: []
     half: true
     title: Посібники
+    links:
+      - pheromones
+      - corrosive-acid
