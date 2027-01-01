@@ -33,55 +33,59 @@ blocks:
       - - Вигляд
         - Сила
         - Ксеноморф
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_weak.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_weak.png" width="48"> <img src="images/pheromone-icons/warding/warding_weak.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_weak.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_weak.png" width="48"> <img src="images/pheromone-icons/warding/warding_weak.png" width="48">
         - '**Слабкі**'
         - Малий дрон
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/frenzy/frenzy.png" width="48"> <img src="images/pheromone-icons/recovery/recovery.png" width="48"> <img src="images/pheromone-icons/warding/warding.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy.png" width="48"> <img src="images/pheromone-icons/recovery/recovery.png" width="48"> <img src="images/pheromone-icons/warding/warding.png" width="48">
         - '**Середні** (х2)'
         - Дрон
-      - - '<img src="images/pheromone-icons/frenzy/frenzy.png" width="48"> <img src="images/pheromone-icons/recovery/recovery.png" width="48"> <img src="images/pheromone-icons/warding/warding.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy.png" width="48"> <img src="images/pheromone-icons/recovery/recovery.png" width="48"> <img src="images/pheromone-icons/warding/warding.png" width="48">
         - ''
         - Носійка
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_hivelord.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_hivelord.png" width="48"> <img src="images/pheromone-icons/warding/warding_hivelord.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_hivelord.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_hivelord.png" width="48"> <img src="images/pheromone-icons/warding/warding_hivelord.png" width="48">
         - '**Підвищені** (х2,5)'
         - Володарка вулика
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_strong.png" width="48"> <img src="images/pheromone-icons/warding/warding_strong.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_strong.png" width="48"> <img src="images/pheromone-icons/warding/warding_strong.png" width="48">
         - '**Сильні** (х3)'
         - Дрон *(цілителька)*
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_strong.png" width="48"> <img src="images/pheromone-icons/warding/warding_strong.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_strong.png" width="48"> <img src="images/pheromone-icons/warding/warding_strong.png" width="48">
         - ''
         - Носійка *(яйцетворча)*
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_strong.png" width="48"> <img src="images/pheromone-icons/warding/warding_strong.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_strong.png" width="48"> <img src="images/pheromone-icons/warding/warding_strong.png" width="48">
         - ''
         - Валькірія
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_designer.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_designer.png" width="48"> <img src="images/pheromone-icons/warding/warding_designer.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_designer.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_designer.png" width="48"> <img src="images/pheromone-icons/warding/warding_designer.png" width="48">
         - '**Дуже сильні** (х3,5)'
         - Володарка вулика *(дизайнер)*
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_queen.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_queen.png" width="48"> <img src="images/pheromone-icons/warding/warding_queen.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_queen.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_queen.png" width="48"> <img src="images/pheromone-icons/warding/warding_queen.png" width="48">
         - '**Потужні** (х4)'
         - Королева
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/frenzy/frenzy_king.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_king.png" width="48"> <img src="images/pheromone-icons/warding/warding_king.png" width="48">'
+      - - <img src="images/pheromone-icons/frenzy/frenzy_king.png" width="48"> <img src="images/pheromone-icons/recovery/recovery_king.png" width="48"> <img src="images/pheromone-icons/warding/warding_king.png" width="48">
         - '**Надзвичайні** (х6)'
         - Король
     wide: true
+    widths:
+      - 25.61
+      - 33.33
+      - 41.05
   - type: section
     text: Поради
   - type: text
