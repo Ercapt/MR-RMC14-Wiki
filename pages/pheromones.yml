@@ -33,52 +33,52 @@ blocks:
       - - Вигляд
         - Сила
         - Ксеноморф
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_weak.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_weak.png" width="128"> '
         - '**Слабкі**'
         - Малий дрон
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/fenzy/frenzy.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy.png" width="128"> '
         - '**Середні** (х2)'
         - Дрон
-      - - '<img src="images/pheromone-icons/fenzy/frenzy.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy.png" width="128"> '
         - ''
         - Носійка
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_hivelord.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_hivelord.png" width="128"> '
         - '**Підвищені** (х2,5)'
         - Володарка вулика
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_strong.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="128"> '
         - '**Сильні** (х3)'
         - Дрон *(цілителька)*
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_strong.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="128"> '
         - ''
         - Носійка *(яйцетворча)*
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_strong.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_strong.png" width="128"> '
         - ''
         - Валькірія
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_designer.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_designer.png" width="128"> '
         - '**Дуже сильні** (х3,5)'
         - Володарка вулика *(дизайнер)*
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_queen.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_queen.png" width="128"> '
         - '**Потужні** (х4)'
         - Королева
       - - ''
         - ''
         - ''
-      - - '<img src="images/pheromone-icons/fenzy/frenzy_king.png" width="128"> '
+      - - '<img src="images/pheromone-icons/frenzy/frenzy_king.png" width="128"> '
         - '**Надзвичайні** (х6)'
         - Король
     wide: true
