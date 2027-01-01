@@ -37,10 +37,10 @@ blocks:
       - - <img src="images/actions/xeno/charge.png" width="68">
         - Стрибок винищення
         - Стрибок у вибрану точку, що руйнує споруди та розриває (аналог гібу Королеви, але масовий) все у радіусі 3х3. Відкат у районі 1-ї хвилини
-      - - <img src="images/actions/xeno/soak.png" width="68">
+      - - <img src="images/actions/xeno/tail_attack.png" width="68">
         - Удар хвостом
         - Б'є ціль або барикаду на відстані до 2-х тайлів
-      - - <img src="images/actions/xeno/shield_xeno.png" width="68">
+      - - <img src="images/actions/xeno/soak.png" width="68">
         - Щит Вулика
         - Тимчасовий-масовий щит для доньок поруч, що поглинає 200 шкоди протягом 10-ти секунд. Відкат у районі 50-ти секунд
       - - <img src="images/actions/xeno/emit_pheromones.png" width="68">
