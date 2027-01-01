@@ -17,6 +17,7 @@ async function loadAll() {
 const slug = s => String(s).trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 const wiki = s => String(s).replace(/\[\[([\w-]+)(?:#([^\]|]+))?(?:\|([^\]]+))?\]\]/g, (_, id, anchor, label) =>
   `<a href="?p=${id}${anchor ? '#' + encodeURIComponent(slug(anchor)) : ''}" class="${pages[id] ? '' : 'missing'}">${esc(label || anchor || pages[id]?.title || id)}</a>`);
+marked.use({breaks: true});
 const md = s => DOMPurify.sanitize(marked.parse(wiki(String(s ?? '').replaceAll('{pages}', site.pages.length))));
 
 function preset(name) {
