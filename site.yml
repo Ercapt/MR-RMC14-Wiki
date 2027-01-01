@@ -3,7 +3,7 @@ repo: Ercapt/MR-RMC14-Wiki
 branch: main
 logo: images/logo.png
 home: home
-pages: [anchor, castes, chance, cmb, corrosive-acid, fiorina, guide, hive, home, hybrisa, icb, ilrc, king, kutjevo, lazarus, list-of-rules, queen, rules-combat-technician, rules-rifleman, rules, shiva, solaris, sorokyne, trijent, varadero, world]
+pages: [anchor, castes, chance, cmb, corrosive-acid, fiorina, guide, hive, home, hybrisa, icb, ilrc, king, kutjevo, lazarus, list-of-rules, pheromones, queen, rules-combat-technician, rules-rifleman, rules, shiva, solaris, sorokyne, trijent, varadero, world]
 sidebar:
   Навігація:
     - "home [[home|Головна сторінка]]"
