@@ -15,16 +15,30 @@ figure[data-img] img{cursor:ew-resize;touch-action:none;user-select:none}
 figure[data-img] img:hover,figure[data-img] img:active{outline:2px dashed var(--accent)}
 fieldset{border:1px solid #3a4a66;margin:0 0 12px;min-width:0}
 @media(max-width:800px){.ed{grid-template-columns:1fr}}
+#peek{width:min(900px,92vw);max-height:85vh;padding:0;background:var(--panel);color:var(--text);border:1px solid #3a4a66;border-radius:6px}
+#peek::backdrop{background:rgba(0,0,0,.7)}
+#peek>header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;background:var(--panel);border-bottom:1px solid #3a4a66}
+#peek>header button{margin:0}
+#peekBody{padding:16px;overflow:auto;display:flow-root}
+.ed.solo{grid-template-columns:1fr}.ed.solo>div+div{display:none}
 </style>
 </head>
 <body>
-<div class="ed"><div><a href="index.html">До вікі</a><div id="form">Завантаження…</div></div><div><h1></h1><div id="content"></div></div></div>
+<div class="ed"><div><a href="index.html">До вікі</a> <button type="button" id="toggle">Сховати перегляд</button><div id="form">Завантаження…</div></div><div><h1></h1><div id="content"></div></div></div>
+<dialog id="peek"><header><b></b><button type="button" aria-label="Закрити" title="Закрити">✕</button></header><div id="peekBody"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script src="blocks.js"></script>
 <script src="rsi.js"></script>
 <script>
+const showPreview = hidden => {
+  document.querySelector('.ed').classList.toggle('solo', hidden);
+  document.querySelector('#toggle').textContent = hidden ? 'Показати перегляд' : 'Сховати перегляд';
+  try { localStorage.setItem('hidePreview', hidden ? '1' : ''); } catch {}
+};
+document.querySelector('#toggle').onclick = () => showPreview(!document.querySelector('.ed').classList.contains('solo'));
+try { showPreview(!!localStorage.getItem('hidePreview')); } catch {}
 let page, id, dirty = false;
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const button = (text, onclick) => el('button', {type:'button', textContent:text, onclick});
@@ -114,6 +128,22 @@ function table(rows, label) {
     button('− рядок', change(() => { if (rows.length > 1) rows.pop(); })),
     button('− стовпець', change(() => { if (width > 1) rows.forEach(r => r.pop()); })));
 }
+const peek = document.querySelector('#peek');
+function showBlock(block) {
+  peek.querySelector('b').textContent = BLOCKS[block.type]?.label || block.type;
+  const body = peek.querySelector('#peekBody');
+  body.innerHTML = render([block], preset(page.preset).defaults);
+  body.querySelectorAll('figure[data-img]').forEach(f => { f.removeAttribute('data-img'); f.removeAttribute('title'); });
+  const category = body.querySelector('details');
+  if (category) category.open = true;
+  peek.showModal();
+  peek.scrollTop = 0;
+}
+peek.querySelector('header button').onclick = () => peek.close();
+peek.onclick = e => {
+  if (e.target.closest('a')) e.preventDefault();
+  if (e.target === peek) peek.close();
+};
 function list(items) {
   const box = el('div');
   const change = fn => () => { fn(); dirty = true; draw(); };
@@ -121,6 +151,7 @@ function list(items) {
     const type = BLOCKS[b.type];
     const move = to => change(() => { if (to >= 0 && to < items.length) items.splice(to, 0, ...items.splice(i, 1)); });
     box.append(el('fieldset', {}, el('legend', {textContent: type?.label || b.type}),
+      Object.assign(button('👁', () => showBlock(b)), {title:'Переглянути цей блок'}),
       button('Вгору', move(i - 1)), button('Вниз', move(i + 1)),
       button('Видалити', change(() => items.splice(i, 1))),
       ...Object.entries(type?.fields || {}).map(([k, f]) => field(b, k, f))));
