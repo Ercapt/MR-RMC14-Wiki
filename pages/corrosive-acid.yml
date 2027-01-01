@@ -19,47 +19,40 @@ blocks:
       - - Вигляд
         - Сила
         - Ксеноморф
-      - - '<div class="center"><img src="images/acid-icons/acid_weak.png" width="48"></div>'
+      - - <div class="center"><img src="images/acid-icons/acid_weak.png" width="48"></div>
         - '**Слабка**'
         - Дрон
-      - - ''
+      - - <div class="center"><img src="images/acid-icons/acid_weak.png" width="48"></div>
         - ''
-      - - ''
+        - Вартова
+      - - <div class="center"><img src="images/acid-icons/acid_weak.png" width="48"></div>
         - ''
         - Малий дрон
       - - ''
         - ''
-        - Вартова
-      - - ''
         - ''
-        - ''
-      - - '<div class="center"><img src="images/acid-icons/acid_normal.png" width="48"></div>'
+      - - <div class="center"><img src="images/acid-icons/acid_normal.png" width="48"></div>
         - '**Середня**'
         - Королева
-      - - ''
+      - - <div class="center"><img src="images/acid-icons/acid_normal.png" width="48"></div>
         - ''
         - Преторіанець
-      - - ''
-        - ''
-        - Валькірія
-      - - ''
+      - - <div class="center"><img src="images/acid-icons/acid_normal.png" width="48"></div>
         - ''
         - Володарка вулика
-      - - ''
-        - ''
-      - - ''
+      - - <div class="center"><img src="images/acid-icons/acid_normal.png" width="48"></div>
         - ''
         - Плювака
-      - - ''
+      - - <div class="center"><img src="images/acid-icons/acid_normal.png" width="48"></div>
         - ''
         - Копачка
       - - ''
         - ''
         - ''
-      - - '<div class="center"><img src="images/acid-icons/acid_strong.png" width="48"></div>'
+      - - <div class="center"><img src="images/acid-icons/acid_strong.png" width="48"></div>
         - '**Сильна**'
         - Бойлер
-      - - ''
+      - - <div class="center"><img src="images/acid-icons/acid_strong.png" width="48"></div>
         - ''
         - Спустошувачка
     wide: true
