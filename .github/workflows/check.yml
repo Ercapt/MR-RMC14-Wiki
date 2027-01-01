@@ -1,0 +1,18 @@
+name: Перевірка сторінок
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock js-yaml@4.1.0 marked@12.0.2
+      - run: node .github/scripts/check.js
