@@ -41,7 +41,9 @@ const BLOCKS = {
     render: b => {
       const row = (r, tag) => `<tr>${r.map(c => `<${tag}>${DOMPurify.sanitize(marked.parseInline(wiki(String(c ?? ''))))}</${tag}>`).join('')}</tr>`;
       const [head = [], ...body] = b.rows || [];
-      return `<table class="${b.wide ? 'wide' : ''}"><thead>${row(head, 'th')}</thead><tbody>${body.map(r => row(r, 'td')).join('')}</tbody></table>`;
+      const fixed = b.wide && b.widths?.length === head.length;
+      const cols = fixed ? `<colgroup>${b.widths.map(w => `<col style="width:${+w}%">`).join('')}</colgroup>` : '';
+      return `<table class="${b.wide ? 'wide' : ''}${fixed ? ' fixed' : ''}">${cols}<thead>${row(head, 'th')}</thead><tbody>${body.map(r => row(r, 'td')).join('')}</tbody></table>`;
     } },
   infobox: { label:'Картка-довідка',
     fields:{ title:['line','Заголовок картки'], image:['line','Картинка (images/…)'], rows:['table','Рядки: назва і значення'] },

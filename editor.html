@@ -45,8 +45,50 @@ const button = (text, onclick) => el('button', {type:'button', textContent:text,
 const encode = () => jsyaml.dump(page, {lineWidth:-1, noRefs:true});
 const renderImage = BLOCKS.image.render;
 BLOCKS.image.render = b => renderImage(b).replace('<figure ', '<figure data-img title="Потягніть убік, щоб змінити ширину. Подвійний клік: скинути" ');
-const imageBlocks = blocks => (blocks || []).flatMap(b => b.type === 'image' ? [b] : b.type === 'category' ? imageBlocks(b.blocks) : []);
-const blockOf = img => imageBlocks(page.blocks)[[...$('#content').querySelectorAll('figure[data-img]')].indexOf(img.parentElement)];
+const renderTable = BLOCKS.table.render;
+BLOCKS.table.render = b => renderTable(b).replace('<table ', '<table data-table ');
+const blocksOf = (type, blocks) => (blocks || []).flatMap(b => b.type === type ? [b] : b.type === 'category' ? blocksOf(type, b.blocks) : []);
+const blockAt = (type, selector, node) => blocksOf(type, page.blocks)[[...$('#content').querySelectorAll(selector)].indexOf(node)];
+const blockOf = img => blockAt('image', 'figure[data-img]', img.parentElement);
+
+const GRIP = 6, MIN_COL = 5;
+function borderAt(e) {
+  const cell = document.elementFromPoint(e.clientX, e.clientY)?.closest('th, td'), table = cell?.closest('table');
+  if (!table?.matches('[data-table].wide')) return null;
+  const box = cell.getBoundingClientRect();
+  const i = box.right - e.clientX <= GRIP ? cell.cellIndex : e.clientX - box.left <= GRIP ? cell.cellIndex - 1 : -1;
+  return i >= 0 && i < table.rows[0].cells.length - 1 ? {table, i} : null;
+}
+function resizeColumn(e) {
+  const hit = !e.button && borderAt(e);
+  if (!hit) return false;
+  e.preventDefault();
+  const {table, i} = hit, block = blockAt('table', 'table[data-table]', table);
+  const cells = [...table.rows[0].cells], total = cells.reduce((s, c) => s + c.getBoundingClientRect().width, 0);
+  const widths = cells.map(c => +(c.getBoundingClientRect().width / total * 100).toFixed(2));
+  const left = widths[i], pair = widths[i] + widths[i + 1], min = Math.min(MIN_COL, pair / 2);
+  let cols, changed = false;
+  table.setPointerCapture(e.pointerId);
+  table.onpointermove = m => {
+    if (!cols) {
+      table.querySelector('colgroup')?.remove();
+      const group = el('colgroup', {}, ...widths.map(w => { const c = el('col'); c.style.width = w + '%'; return c; }));
+      table.prepend(group);
+      table.classList.add('fixed');
+      cols = group.children;
+    }
+    widths[i] = +Math.min(pair - min, Math.max(min, left + (m.clientX - e.clientX) / total * 100)).toFixed(2);
+    widths[i + 1] = +(pair - widths[i]).toFixed(2);
+    cols[i].style.width = widths[i] + '%';
+    cols[i + 1].style.width = widths[i + 1] + '%';
+    changed = true;
+  };
+  table.onlostpointercapture = () => {
+    table.onpointermove = table.onlostpointercapture = null;
+    if (changed) set(block, 'widths', widths);
+  };
+  return true;
+}
 function resize(e) {
   const img = e.target;
   if (e.button || !img.matches('figure[data-img] > img')) return;
@@ -182,8 +224,11 @@ function draw() {
     el('p', {}, button('Скопіювати та відкрити GitHub', github), button('Завантажити файл', download)));
   preview(); scrollTo(0, y);
 }
-$('#content').onpointerdown = resize;
+$('#content').onpointerdown = e => { if (!resizeColumn(e)) resize(e); };
+$('#content').onpointermove = e => { $('#content').style.cursor = borderAt(e) ? 'col-resize' : ''; };
 $('#content').ondblclick = e => {
+  const hit = borderAt(e);
+  if (hit) return set(blockAt('table', 'table[data-table]', hit.table), 'widths', '');
   if (!e.target.matches('figure[data-img] > img')) return;
   set(blockOf(e.target), 'width', '');
   draw();
