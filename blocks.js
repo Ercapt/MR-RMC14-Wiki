@@ -91,6 +91,6 @@ document.addEventListener('load', e => {
   img.style.imageRendering = 'pixelated';
   const box = img.closest('.infobox');
   if (!box) return;
-  img.style.width = img.naturalWidth * Math.max(1, Math.floor(box.clientWidth / img.naturalWidth)) + 'px';
+  img.style.width = img.naturalWidth * Math.max(1, Math.floor(Math.min(box.clientWidth, 300) / img.naturalWidth)) + 'px';
   img.style.margin = '0 auto';
 }, true);
